@@ -1,0 +1,56 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What makes Tia different from a regular doctor's office?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tia was built to provide whole-woman care, bringing primary care, gynecology, mental health, and more into one connected experience. Our approach is designed around the reality that every aspect of a woman’s health is connected.However, many women need help beyond the appointment in the doctor’s office. Women are often left to navigate referrals, find answers to insurance and billing questions on their own. That’s why at Tia, we do more than just provide care. For members looking for additional support, Tia Signature also includes benefits to navigate the complex healthcare system, removing barriers that often delay care that they need."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What makes Tia’s primary care different? ",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our providers are trained to connect the dots between your physical, emotional, and reproductive health. We take the time to listen and create a care plan that reflects your goals and lifestyle, treating the whole you—not just the symptom."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who is Tia for? ",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tia is designed for women at every life stage, whether you’re managing birth control, recovering from postpartum, navigating menopause, or prioritizing preventive care. If you want a women’s health provider who looks at the whole picture, body and mind, Tia is for you.We offer two membership options, designed to meet different healthcare needs and preferences.\n"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Tia accept insurance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Tia accepts most major PPOs for primary care and gynecological services (co-pays and deductible costs still apply). Coverage varies by clinic location and   service. You can check if we accept your insurance by visiting our member portal. For more information on insurance please visit our insurance page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does Tia cost? ",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tia Essential does not have a membership fee. Tia members pay $25/month or $240/year. We accept insurance for both options. We bill for services, just like a normal doctor’s office; copays and deductible costs still apply. For more information about our membership plan options please visit our membership page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Tia membership right for me? ",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Tia membership is the same excellent care, plus additional support, convenience, and perks. From assistance navigating billing, insurance, or specialist referrals - to priority access to popular appointment times or prescription refills without an appointment, it's designed for women looking for a more supported experience. "
+        }
+      }
+    ]
+  }
+]

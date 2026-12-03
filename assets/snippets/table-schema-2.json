@@ -1,0 +1,30 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "@id": "https://asktia.com/services/iud-insertion-and-removal/#webpage",
+    "url": "https://asktia.com/services/iud-insertion-and-removal/",
+    "name": "IUD Removal",
+    "mainEntity": {
+      "@type": "Service",
+      "@id": "https://asktia.com/services/iud-insertion-and-removal/#service",
+      "name": "IUD Removal",
+      "serviceType": "IUD Removal",
+      "provider": {
+        "@type": "Organization",
+        "name": "Tia Women's Health",
+        "url": "https://asktia.com"
+      },
+      "description": "Ready for a long-lasting birth control option that you don't have to always think about? Tia’s IUD specialists make it easy—and acupuncture is available to ease the process.",
+      "image": "https://cdn.sanity.io/images/8qqycr4y/production/4b8c53a767ebb22153cec174cbdff471289d10ac-1080x1080.png"
+    },
+    "description": "Ready for a long-lasting birth control option that you don't have to always think about? Tia’s IUD specialists make it easy—and acupuncture is available to ease the process.",
+    "primaryImageOfPage": {
+      "@type": "ImageObject",
+      "url": "https://cdn.sanity.io/images/8qqycr4y/production/4b8c53a767ebb22153cec174cbdff471289d10ac-1080x1080.png"
+    },
+    "about": {
+      "@id": "https://asktia.com/services/iud-insertion-and-removal/#service"
+    }
+  }
+]

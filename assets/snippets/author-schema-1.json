@@ -1,0 +1,45 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://asktia.com/article/vaginal-microbiome-fertility/#article",
+    "author": [
+      {
+        "@type": "Person",
+        "@id": "https://asktia.com/#/schema/person/daye",
+        "name": "Daye",
+        "url": "https://asktia.com/team/daye/"
+      }
+    ],
+    "headline": "The tiny ecosystem with a big role in fertility",
+    "description": "Can your vaginal microbiome affect fertility? Explore what research says about conception, IVF outcomes, and how to support vaginal health while trying to conceive.",
+    "datePublished": "2026-11-20T19:50:55.965Z",
+    "dateModified": "2026-11-20T19:50:58.501Z",
+    "url": "https://asktia.com/article/vaginal-microbiome-fertility/",
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://cdn.sanity.io/images/8qqycr4y/production/dcf88c21df64aee33365d6de99dc2f0b736c4669-1920x614.jpg",
+      "width": 1920,
+      "height": 614
+    },
+    "wordCount": 1316,
+    "articleSection": "Ask the Experts",
+    "inLanguage": "en-US",
+    "publisher": {
+      "@type": "MedicalOrganization",
+      "@id": "https://asktia.com/#organization",
+      "name": "Tia",
+      "url": "https://asktia.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://asktia.com/tia-logo.png",
+        "width": 154,
+        "height": 94
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://asktia.com/article/vaginal-microbiome-fertility/"
+    }
+  }
+]

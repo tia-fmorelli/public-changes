@@ -1,0 +1,86 @@
+{
+  "description": "Capture plan for the report. One or more entries per initiative (initiatives.json id). kind: screenshot | beforeAfter | snippet | none. status: confirmed = module found in production HTML; verify = selector/URL must be confirmed in the rendered DOM (step 4 probe mode) before capturing.",
+  "viewports": {
+    "desktop": { "width": 1440, "height": 900 },
+    "mobile": { "width": 390, "height": 844, "isMobile": true, "deviceScaleFactor": 2 }
+  },
+  "safety": {
+    "readOnly": true,
+    "noFormSubmits": true,
+    "noLogin": true,
+    "blockAnalytics": ["amplitude.com", "googletagmanager.com", "google-analytics.com", "doubleclick.net", "facebook.net", "segment.io", "hotjar.com", "clarity.ms"],
+    "delayBetweenPagesMs": 1500
+  },
+  "shots": [
+    { "initiative": "faq-seo", "kind": "snippet", "snippet": "jsonld", "url": "https://asktia.com/", "jsonldType": "FAQPage", "trim": "first 1 question", "status": "confirmed" },
+
+    { "initiative": "redirects-404", "kind": "screenshot", "url": "https://asktia.com/this-page-does-not-exist-report/", "selector": "viewport", "viewports": ["desktop", "mobile"], "status": "confirmed" },
+
+    { "initiative": "dup-h1", "kind": "snippet", "snippet": "heading-outline", "url": "https://asktia.com/", "note": "Rendered H1/H2 outline showing a single H1", "status": "confirmed" },
+
+    { "initiative": "table-schema", "kind": "screenshot", "url": "https://asktia.com/membership/", "selector": ".comparison-table-module", "viewports": ["desktop", "mobile"], "status": "confirmed" },
+    { "initiative": "table-schema", "kind": "snippet", "snippet": "jsonld", "url": "https://asktia.com/services/iud-insertion-and-removal/", "jsonldType": "MedicalWebPage", "status": "confirmed" },
+
+    { "initiative": "author-schema", "kind": "snippet", "snippet": "jsonld", "url": "https://asktia.com/article/vaginal-microbiome-fertility/", "jsonldType": "BlogPosting", "trim": "author + publisher only", "status": "confirmed" },
+
+    { "initiative": "articles-ssr", "kind": "snippet", "snippet": "raw-html", "url": "https://asktia.com/article/vaginal-microbiome-fertility/", "note": "Fetch without JS and report word count of the article body in the initial HTML", "status": "confirmed" },
+
+    { "initiative": "signup-cta", "kind": "none", "note": "No distinct visual; text-only card" },
+
+    { "initiative": "medical-pricing", "kind": "screenshot", "url": "https://asktia.com/service-list-los-angeles/", "selector": "section:has(.medical-pricing__procedure)", "viewports": ["desktop", "mobile"], "status": "confirmed" },
+
+    { "initiative": "email-capture", "kind": "screenshot", "url": "https://asktia.com/", "selector": "section:has([class*='emailCapture-module--form'])", "viewports": ["desktop", "mobile"], "status": "confirmed", "note": "Screenshot only, never type or submit" },
+
+    { "initiative": "appointments-module", "kind": "screenshot", "url": "https://asktia.com/locations/tia-la/", "selector": "TBD", "viewports": ["desktop", "mobile"], "status": "verify", "note": "Module class not found in server HTML; probe rendered DOM on location and service pages" },
+
+    { "initiative": "conditional-utm", "kind": "none", "note": "Behavior depends on UTM; text-only unless we identify a page with a conditional module (then capture with and without ?utm_source)" },
+
+    { "initiative": "testimonials-reviews", "kind": "screenshot", "url": "https://asktia.com/locations/tia-la/", "selector": "section:has(.testimonials__date)", "beforeSelector": "TBD (old module markup)", "wayback": "20260713000809", "viewports": ["desktop"], "status": "verify" },
+
+    { "initiative": "global-banner", "kind": "screenshot", "url": "https://asktia.com/", "selector": "TBD [class*='banner']", "viewports": ["desktop", "mobile"], "status": "verify", "note": "Rendered client-side. Depends on a promo being live on capture day" },
+
+    { "initiative": "element-clicked", "kind": "none", "note": "Text-only. Optional: you supply a sanitized Amplitude chart screenshot" },
+    { "initiative": "cta-tracking", "kind": "none", "note": "Text-only. Optional: you supply a sanitized Amplitude chart screenshot" },
+
+    { "initiative": "nav-nested-links", "kind": "screenshot", "url": "https://asktia.com/", "selector": "TBD nav", "interaction": "hover first nav item with children", "viewports": ["desktop"], "status": "verify" },
+
+    { "initiative": "typography-controls", "kind": "none", "note": "Sanity-only feature; text-only" },
+
+    { "initiative": "container-system", "kind": "screenshot", "url": "https://asktia.com/", "selector": "viewport", "viewports": ["desktop", "mobile"], "status": "confirmed", "note": "First screen of the home: hero built with the layout system" },
+
+    { "initiative": "sanity-organization", "kind": "snippet", "snippet": "meta", "url": "https://asktia.com/services/iud-insertion-and-removal/", "meta": ["og:image", "og:title"], "status": "confirmed" },
+
+    { "initiative": "editor-rich-text", "kind": "none", "note": "Sanity-only feature; text-only" },
+
+    { "initiative": "layout-carousel", "kind": "screenshot", "url": "https://asktia.com/insurance/", "selector": "TBD .layout-section:has(.embla)", "viewports": ["desktop", "mobile"], "status": "verify" },
+
+    { "initiative": "nav-submenu", "kind": "none", "note": "Superseded visually by the November nav redesign; text-only" },
+
+    { "initiative": "feature-cards-buttons", "kind": "screenshot", "url": "https://asktia.com/care-team/", "selector": "TBD [class*='feature']", "viewports": ["desktop"], "status": "verify" },
+
+    { "initiative": "css-fixes-march", "kind": "none", "note": "Polish; text-only" },
+
+    { "initiative": "toc-module", "kind": "screenshot", "url": "https://asktia.com/insurance/", "selector": "viewport", "viewports": ["desktop", "mobile"], "status": "verify", "note": "First screen of /insurance/; check the floating TOC is visible, otherwise capture it manually" },
+
+    { "initiative": "footer", "kind": "screenshot", "url": "https://asktia.com/", "selector": "footer", "wayback": "20260423050305", "viewports": ["desktop", "mobile"], "status": "verify" },
+
+    { "initiative": "blog-hub", "kind": "screenshot", "url": "https://asktia.com/tiatake/", "selector": "viewport", "wayback": "20260112200836", "viewports": ["desktop", "mobile"], "status": "confirmed" },
+    { "initiative": "blog-hub", "kind": "snippet", "snippet": "sitemap", "url": "https://asktia.com/sitemap-index.xml", "note": "Show the sitemap index listing sitemap-articles.xml and the URL count", "status": "confirmed" },
+
+    { "initiative": "text-media", "kind": "screenshot", "url": "https://asktia.com/", "selector": "TBD", "wayback": "20260621131123", "viewports": ["desktop", "mobile"], "status": "verify", "note": "Identify which home section is Text + Media" },
+
+    { "initiative": "video-module", "kind": "screenshot", "url": "TBD", "selector": "video", "viewports": ["desktop"], "status": "verify", "note": "No <video> in server HTML of probed pages; probe more pages" },
+
+    { "initiative": "care-team", "kind": "screenshot", "url": "https://asktia.com/care-team/", "selector": "section:has(.care-team-grid__title)", "viewports": ["desktop", "mobile"], "status": "confirmed" },
+
+    { "initiative": "css-hotfixes-oct", "kind": "none", "note": "Polish; text-only" },
+
+    { "initiative": "article-toc", "kind": "screenshot", "url": "https://asktia.com/article/hormonal-acne-causes-treatment/", "selector": "viewport", "wayback": "20261021005119", "viewports": ["desktop", "mobile"], "status": "confirmed", "note": "Same article before/after; only article with a pre-change Wayback snapshot" },
+
+    { "initiative": "nav-revamp", "kind": "screenshot", "url": "https://asktia.com/", "selector": "viewport", "displayCrop": "top 140px", "wayback": "20261112091435", "viewports": ["desktop", "mobile"], "status": "verify" },
+
+    { "initiative": "lcp-performance", "kind": "snippet", "snippet": "dom-attrs", "url": "https://asktia.com/", "selector": "main img >> nth=0", "attrs": ["fetchpriority", "loading", "decoding"], "status": "verify" },
+
+    { "initiative": "hero-flashing", "kind": "snippet", "snippet": "raw-html", "url": "https://asktia.com/", "note": "Show #initial-amplitude-loading-screen present in the initial HTML", "status": "confirmed" }
+  ]
+}

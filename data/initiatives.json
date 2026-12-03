@@ -1,0 +1,294 @@
+{
+  "generated": "2026-12-02",
+  "description": "Initiatives shown on the report page. Each one groups one or more entries from prs.json (by id): the main PR plus any follow-up hotfixes. Dates and PR/commit counts come from prs.json.",
+  "areas": [
+    { "id": "seo", "name": "SEO", "blurb": "Making the site easier for search engines to crawl, understand and rank." },
+    { "id": "conversion", "name": "Conversion", "blurb": "Modules and flows that turn visitors into leads, bookings and members." },
+    { "id": "tracking", "name": "Tracking & Analytics", "blurb": "Better data for Growth to measure what works." },
+    { "id": "editor", "name": "Editor Tooling", "blurb": "Giving marketing and content editors more control in Sanity, without code changes." },
+    { "id": "ux", "name": "UX/UI", "blurb": "Redesigns and polish across navigation, content and modules." },
+    { "id": "performance", "name": "Performance", "blurb": "Faster, more stable pages." }
+  ],
+  "initiatives": [
+    {
+      "id": "faq-seo",
+      "area": "seo",
+      "prIds": ["faq-seo"],
+      "title": "Indexable FAQs with native HTML",
+      "business": "FAQs are rendered in the HTML Google reads, enabling rich results in search.",
+      "technical": "FAQ content ships in the initial HTML instead of loading client-side; markup migrated to native details/summary elements; styling improvements to featureCard, editorials and team carousel."
+    },
+    {
+      "id": "redirects-404",
+      "area": "seo",
+      "prIds": ["redirects-404"],
+      "title": "New redirect logic and a 404 page that keeps visitors browsing",
+      "business": "Deleted pages no longer cause recurring errors, and visitors hitting a broken link land on a 404 with internal links instead of bouncing.",
+      "technical": "Rewrote redirect handling for deleted pages; new 404 page with internal navigation; style and link color fixes."
+    },
+    {
+      "id": "dup-h1",
+      "area": "seo",
+      "prIds": ["dup-h1"],
+      "title": "One H1 per page",
+      "business": "Removed a duplicate H1 in the Text + Media module so every page has a single, clean heading hierarchy, and fixed visual inconsistencies.",
+      "technical": "Duplicate H1 fix in text+media; CSS fixes across modules and standard text; removed a hard grid rule in layout and added a spacing value."
+    },
+    {
+      "id": "table-schema",
+      "area": "seo",
+      "prIds": ["table-schema"],
+      "title": "Structured data by page type + comparison table",
+      "business": "Clinic, market and service pages publish schema.org structured data matching their type, improving how they appear in Google. Also shipped a new comparison table module.",
+      "technical": "Schema by service type; market vs clinic differentiation; new location schema fields; new table comparison module; fixed appointment landing page URLs and the legacy table module."
+    },
+    {
+      "id": "author-schema",
+      "area": "seo",
+      "prIds": ["author-schema"],
+      "title": "Author and article schema (E-E-A-T)",
+      "business": "Articles are linked to their medical authors through structured data, a key authority and trust signal (E-E-A-T) for health content in Google.",
+      "technical": "Person schema for providers; blog author connected to author schema; improved Article schema for SERP; country normalization; geolocation condition fix; header font size fix."
+    },
+    {
+      "id": "articles-ssr",
+      "area": "seo",
+      "prIds": ["articles-ssr"],
+      "title": "Articles rendered in the initial HTML",
+      "business": "Article content now ships in the initial HTML, so Google and other crawlers read it in full without running JavaScript.",
+      "technical": "Article HTML served on initial load to allow crawling."
+    },
+    {
+      "id": "signup-cta",
+      "area": "conversion",
+      "prIds": ["signup-cta"],
+      "title": "New signup flow on CTAs",
+      "business": "Signup CTAs use the new signup widget, aligning the site with the current member onboarding flow.",
+      "technical": "Replaced the signup widget in the CTA logic."
+    },
+    {
+      "id": "medical-pricing",
+      "area": "conversion",
+      "prIds": ["medical-pricing"],
+      "title": "Medical pricing module by location",
+      "business": "Price transparency: visitors see service prices filtered by clinic (Los Angeles by default), and the team manages them in Sanity.",
+      "technical": "New module with a location-first schema; location filters that auto-hide with a single location and only show locations with content; price types, dropdowns and responsive layout."
+    },
+    {
+      "id": "email-capture",
+      "area": "conversion",
+      "prIds": ["email-capture", "lead-form"],
+      "title": "Email capture that creates leads",
+      "business": "Every email submitted creates a lead, so marketing can follow up with people who haven't signed up yet. A follow-up added a phone format hint and clearer placeholders to reduce form errors and drop-off.",
+      "technical": "New input and submit logic that creates the lead; new property and background color support; Ampli method replaced. Hotfix: phone input UI hint, module layout and placeholder updates."
+    },
+    {
+      "id": "appointments-module",
+      "area": "conversion",
+      "prIds": ["appointments-module"],
+      "title": "Appointments module redesign",
+      "business": "The booking module has a new, clearer and more accessible design. The existing module was rebuilt in place, so no content migration was needed.",
+      "technical": "Appointments module revamp merged onto the existing module; mobile text color scheme for Layout Section; fixed desktop asset loading on mobile; accessibility tags."
+    },
+    {
+      "id": "conditional-utm",
+      "area": "conversion",
+      "prIds": ["conditional-utm", "nesting-crash"],
+      "title": "UTM-based dynamic content for paid campaigns",
+      "business": "One page shows different content depending on the campaign source (UTM), so paid ads land on a matching message without duplicating landing pages. Also fixed redirects that had been indexed, and made deeply nested campaign pages build reliably.",
+      "technical": "UTM check in the conditional module; preview nesting fix; redirects validated before exclusion; anchor on the appointments module. Hotfix: query projections instead of a higher max depth to stop the deep-nesting build crash."
+    },
+    {
+      "id": "testimonials-reviews",
+      "area": "conversion",
+      "prIds": ["testimonials-reviews"],
+      "title": "Testimonials with real reviews (Birdeye)",
+      "business": "The testimonials module shows real, dated patient reviews linked to each clinic: more credible social proof near the CTAs.",
+      "technical": "Testimonial module revamp with a review pool; dates on cards; location/review linking; slug handling; partial preview; optional centered text; accessibility improvements; removed from the blog hub."
+    },
+    {
+      "id": "global-banner",
+      "area": "conversion",
+      "prIds": ["global-banner", "countdown-hotfix"],
+      "title": "Rotating promo banner with countdown",
+      "business": "Marketing can publish several rotating promo messages with a countdown to a date, preview them before publishing, and run the countdown on each visitor's local time. Expired messages hide automatically.",
+      "technical": "Banner with multiple rotating messages, countdown with date picker and label, Sanity preview; responsive fixes. Hotfix: visitor-local-hour counter mode and auto-hide when the countdown ends."
+    },
+    {
+      "id": "element-clicked",
+      "area": "tracking",
+      "prIds": ["element-clicked"],
+      "title": "Automatic element click tracking",
+      "business": "Growth can measure clicks on site elements without instrumenting each button by hand.",
+      "technical": "Amplitude 'element clicked' autocapture; also fixed an FAQ rich result markup error."
+    },
+    {
+      "id": "cta-tracking",
+      "area": "tracking",
+      "prIds": ["cta-funnel-event", "cta-event-logic"],
+      "title": "CTA performance tied to funnel completion",
+      "business": "Growth can see which CTAs lead to completed signups, not just clicks, and CTA events were restructured so Amplitude charts read directly with each CTA clearly identified.",
+      "technical": "New Ampli event on the CTA block and Layout Section. Follow-up: new event property logic, and the heading fallback no longer reuses ambiguous headings."
+    },
+    {
+      "id": "nav-nested-links",
+      "area": "editor",
+      "prIds": ["nav-nested-links"],
+      "title": "Multi-level navigation managed in Sanity",
+      "business": "The team builds multi-level menus in Sanity, with parent items that are also links, without code changes.",
+      "technical": "New navigation schema (items with sub-items and their own link); front end supports it, closes the menu on navigation, and fixes parent link behavior."
+    },
+    {
+      "id": "typography-controls",
+      "area": "editor",
+      "prIds": ["portable-text-fonts", "portable-text-responsive"],
+      "title": "Typography controls for editors",
+      "business": "Editors choose font type, size and editorial block background without relying on development, and those sizes adapt to mobile. Any section can now be the target of an internal link.",
+      "technical": "Font type/size options and editorial background color in portable text; editorial TOC fix. Follow-up: responsive font sizes and an anchor field on Layout Section."
+    },
+    {
+      "id": "container-system",
+      "area": "editor",
+      "prIds": ["container-system", "container-system-hotfix"],
+      "title": "Layout container system",
+      "business": "Foundation for marketing to build new sections in Sanity, with configurable padding, background image, dividers and color tone, plus a large H1 for heroes.",
+      "technical": "Layout boxes with their own padding, background image, dividers in layout flex, font/element tone, large H1 class and darker overlay. Hotfix: layout container, email capture and FAQ fixes."
+    },
+    {
+      "id": "sanity-organization",
+      "area": "editor",
+      "prIds": ["sanity-organization"],
+      "title": "Redirects organized in folders",
+      "business": "Redirects are grouped in folders in Sanity and easier to maintain. Also replaced the hardcoded social sharing (OG) image and improved the providers page.",
+      "technical": "Folder support for redirects; dynamic OG image; providers page styling; relative units for Layout Section min height."
+    },
+    {
+      "id": "editor-rich-text",
+      "area": "editor",
+      "prIds": ["editor-rich-text"],
+      "title": "Richer editor: auto-links, colors and citations",
+      "business": "Pasted links become clickable automatically, text supports color and strikethrough, and articles add citations and author links to their structured data. Better readability on mobile.",
+      "technical": "Auto-link on paste (including footnotes); color and strikethrough; citations in schema; clickable author; table styling; larger mobile fonts and serif module titles; care team anchors."
+    },
+    {
+      "id": "layout-carousel",
+      "area": "editor",
+      "prIds": ["layout-carousel"],
+      "title": "Carousels inside the layout system",
+      "business": "Editors can turn a group of boxes into a carousel and choose how many items show per slide, with adaptive height on mobile.",
+      "technical": "Embla carousel for layout boxes; reinit for responsiveness; per-slide height on mobile; items-per-slide validation in Sanity."
+    },
+    {
+      "id": "nav-submenu",
+      "area": "ux",
+      "prIds": ["nav-submenu"],
+      "title": "Main menu behavior improvements",
+      "business": "Clearer, consistent submenus across screen sizes, making it easier to find services from the navigation.",
+      "technical": "Reworked submenu behavior and nav styles; switched media query breakpoints."
+    },
+    {
+      "id": "feature-cards-buttons",
+      "area": "ux",
+      "prIds": ["feature-cards-buttons"],
+      "title": "Feature cards with buttons",
+      "business": "Feature cards can include buttons, adding conversion entry points on service pages.",
+      "technical": "featureCardGroup style and behavior updated to support buttons."
+    },
+    {
+      "id": "css-fixes-march",
+      "area": "ux",
+      "prIds": ["css-fixes-march"],
+      "title": "Module polish + identified email capture users",
+      "business": "Visual fixes across several modules. People who submit their email are now identified in analytics, connecting their prior journey to the lead.",
+      "technical": "CSS fixes across modules; userId set on email capture submit."
+    },
+    {
+      "id": "toc-module",
+      "area": "ux",
+      "prIds": ["toc-module", "blog-toc-anchors"],
+      "title": "Table of contents for long pages",
+      "business": "Long pages get a navigable table of contents that reliably jumps to the right section, and the nav bar hides on scroll down to give content more room.",
+      "technical": "New TOC module with updated jumplinks; nav hides on scroll down. Follow-up: new anchor generation and editorial TOC behavior; performance fix."
+    },
+    {
+      "id": "footer",
+      "area": "ux",
+      "prIds": ["footer"],
+      "title": "Footer redesign",
+      "business": "Reordered, restyled footer whose content is managed in Sanity through a simpler interface.",
+      "technical": "New footer styling and order; footer UI in Sanity; updated social links (X)."
+    },
+    {
+      "id": "blog-hub",
+      "area": "ux",
+      "prIds": ["blog-hub", "sitemap-lastmod"],
+      "title": "Blog hub redesign + better sitemaps",
+      "business": "Blog hub with search, dates and topics on every card. Added a dedicated articles sitemap and real last-modified dates so Google discovers and re-crawls content faster.",
+      "technical": "New card grid with date and topics; search; removed the article type filter and unused featured articles; article-specific sitemap; SEO meta fix. Hotfix: lastmod uses the real update value for general pages."
+    },
+    {
+      "id": "text-media",
+      "area": "ux",
+      "prIds": ["text-media", "layout-icon"],
+      "title": "Text + Media module redesign",
+      "business": "Redesigned one of the most used modules on the site and added a minimal CTA style for less intrusive calls to action. Editors can also add icons inside layout boxes for visual benefit lists.",
+      "technical": "Text+media revamp; new Layout Section feature; minimal CTA class; light/dark theme inheritance fix. Follow-up: new 'layout icon' inner element."
+    },
+    {
+      "id": "video-module",
+      "area": "ux",
+      "prIds": ["video-module"],
+      "title": "Video module with self-hosting",
+      "business": "Videos can be self-hosted, without depending on external platforms, and render well on every device. Editors get new link types.",
+      "technical": "Rendering fix; multiple sources and self-hosting; URL normalization and http/https validation; fullscreen in preview; new 'plain' link type; fixed location card routes."
+    },
+    {
+      "id": "care-team",
+      "area": "ux",
+      "prIds": ["care-team"],
+      "title": "Care Team module redesign",
+      "business": "A more polished presentation of the medical team (headshots, spacing, carousel) and friendlier Sanity controls on phones.",
+      "technical": "Headshot and spacing styles; removed the appointment CTA from cards; mobile controls in Sanity; visible-count validation; carousel glitch fix."
+    },
+    {
+      "id": "css-hotfixes-oct",
+      "area": "ux",
+      "prIds": ["css-hotfixes-oct"],
+      "title": "Banner, heading and CTA polish",
+      "business": "Promo banner and mobile menu spacing, serif module titles and consistent CTA buttons.",
+      "technical": "Banner spacing and link target; serif titles; inline CTA size; button block alignment; extra mobile menu spacing when the banner is on."
+    },
+    {
+      "id": "article-toc",
+      "area": "ux",
+      "prIds": ["article-toc"],
+      "title": "Article page and table of contents redesign",
+      "business": "Cleaner article page: relocated table of contents with CTAs, simplified header and a member link. Moves readers from content toward conversion.",
+      "technical": "Relocated, responsive TOC with CTAs; removed the 'Tia take' bar, header wave and share buttons; taller header image; CTA routes per marketing request; fixes for articles without anchors, tablet and service template."
+    },
+    {
+      "id": "nav-revamp",
+      "area": "ux",
+      "prIds": ["nav-revamp"],
+      "title": "Navigation redesign (desktop and mobile)",
+      "business": "Navigation with the new logo, centered menu, visible login icon and unified buttons across the site. The login CTA is now tracked.",
+      "technical": "New logo; centered menu and larger type; desktop login icon; unified button styles and hover states; mobile burger menu tweaks; login CTA tracking."
+    },
+    {
+      "id": "lcp-performance",
+      "area": "performance",
+      "prIds": ["lcp-performance"],
+      "title": "Faster hero images (LCP)",
+      "business": "The main page image loads with priority, improving perceived speed and Core Web Vitals, a Google ranking factor. Also fixed testimonial carousel tracking.",
+      "technical": "LCP image load priority; Layout Section performance fix; Amplitude event fix on the testimonial carousel."
+    },
+    {
+      "id": "hero-flashing",
+      "area": "performance",
+      "prIds": ["hero-flashing"],
+      "title": "No hero flicker during experiments",
+      "business": "Removed the flash of original content before an experiment variant loads, improving the experience and the reliability of A/B tests.",
+      "technical": "Loader instance that holds the initial HTML until Amplitude resolves."
+    }
+  ]
+}

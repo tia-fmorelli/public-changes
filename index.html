@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Website Work · Fer Morelli</title>
+<meta name="description" content="A year of work on the Tia website (Gatsby front end and Sanity Studio): SEO, conversion, tracking, editor tooling, UX and performance.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface: #ffffff;
+    --ink: #191919;
+    --ink-2: #666666;
+    --hair: #e7e7e7;
+    --axis: #c2c2c2;
+    --ring: rgba(11, 11, 11, 0.10);
+    --accent: #191919;
+    --code-bg: #f4f4f4;
+    --ph-bg: repeating-linear-gradient(135deg, #fafafa 0 10px, #f1f1f1 10px 20px);
+    --warn-bg: #fff6df;
+    --warn-ink: #6b4b00;
+    /* area colors: categorical slots 1-6, validated (light) */
+    --a-seo: #257de0;
+    --a-conversion: #f47230;
+    --a-tracking: #00b894;
+    --a-editor: #f2a600;
+    --a-ux: #ee7fac;
+    --a-performance: #008a17;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b;
+      --surface: #191919;
+      --ink: #efefef;
+      --ink-2: #9c9c9c;
+      --hair: #303030;
+      --axis: #474747;
+      --ring: rgba(255, 255, 255, 0.10);
+      --accent: #efefef;
+      --code-bg: #111111;
+      --ph-bg: repeating-linear-gradient(135deg, #1d1d1d 0 10px, #222 10px 20px);
+      --warn-bg: #2b2310;
+      --warn-ink: #f3d27a;
+      /* same hues, dark steps (validated) */
+      --a-seo: #338ced;
+      --a-conversion: #e76624;
+      --a-tracking: #00a888;
+      --a-editor: #d28e05;
+      --a-ux: #e24d8b;
+      --a-performance: #0aac23;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: inherit; text-underline-offset: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* header */
+  header.top { padding: 48px 0 24px; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -.01em; }
+  .lede { font-size: 18px; color: var(--ink-2); max-width: 760px; margin: 0; }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 0; }
+  .tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px 18px; }
+  .tile .v { font-size: 34px; font-weight: 650; line-height: 1.1; }
+  .tile .l { color: var(--ink-2); font-size: 14px; margin-top: 4px; }
+
+  /* area nav */
+  nav.areas { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--hair); }
+  nav.areas .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+  nav.areas a { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--ring); background: var(--surface); text-decoration: none; font-size: 14px; white-space: nowrap; }
+  nav.areas a .n { color: var(--ink-2); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+
+  /* chart */
+  section.chart-block { margin: 28px 0 8px; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 20px; }
+  .chart-block h2 { font-size: 18px; margin: 0; }
+  .chart-block .sub { color: var(--ink-2); font-size: 14px; margin: 2px 0 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+  .legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .dot { width: 10px; height: 10px; border-radius: 3px; }
+  svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+  svg.chart text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  svg.chart .grid { stroke: var(--hair); stroke-width: 1; }
+  svg.chart .base { stroke: var(--axis); stroke-width: 1; }
+  svg.chart .seg { stroke: var(--surface); stroke-width: 2; }
+  svg.chart .hit { fill: transparent; cursor: default; }
+  svg.chart .hit:hover + .seg, svg.chart .col:hover .seg { opacity: .9; }
+  .tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--ink);
+    border: 1px solid var(--ring); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.4;
+    box-shadow: 0 6px 20px rgba(0,0,0,.12); display: none; min-width: 150px; }
+  .tip b { display: block; margin-bottom: 4px; }
+  .tip .row { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+  .tip .row span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+  details.table-view { margin-top: 10px; font-size: 14px; }
+  details.table-view summary { cursor: pointer; color: var(--ink-2); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll-x { overflow-x: auto; }
+
+  /* area sections */
+  section.area { padding: 40px 0 8px; scroll-margin-top: 56px; }
+  .area-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .area-head h2 { font-size: 28px; margin: 0; display: inline-flex; align-items: center; gap: 10px; }
+  .area-head h2 .dot { width: 14px; height: 14px; }
+  .area-head .count { color: var(--ink-2); }
+  .area p.blurb { color: var(--ink-2); margin: 0 0 18px; }
+
+  .cards { display: grid; gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; overflow: hidden;
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); scroll-margin-top: 60px; }
+  .card.no-media { grid-template-columns: 1fr; }
+  .card .media { background: var(--code-bg); padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .card .body { padding: 18px 20px 20px; min-width: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--ink-2); }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .card h3 { font-size: 20px; line-height: 1.25; margin: 8px 0 8px; }
+  .impact { margin: 0 0 12px; }
+
+  figure { margin: 0; }
+  figcaption { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--ring); background: var(--surface); }
+  .shot.crop-top .frame { aspect-ratio: 1440 / 140; overflow: hidden; border-radius: 8px; border: 1px solid var(--ring); }
+  .shot.crop-top.mobile .frame { aspect-ratio: 500 / 150; }
+  .shot.crop-top img { border: 0; border-radius: 0; height: auto; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ba.single { grid-template-columns: 1fr; }
+  .shot.mobile { max-width: 260px; margin: 0 auto; }
+  .ba .shot.mobile { max-width: none; }
+  .vp-switch { display: inline-flex; border: 1px solid var(--ring); border-radius: 999px; overflow: hidden; align-self: flex-start; }
+  .vp-switch button { font: inherit; font-size: 12px; padding: 3px 10px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+  .vp-switch button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+  .vp-pane[hidden] { display: none; }
+  .ph { display: grid; place-items: center; text-align: center; min-height: 140px; border-radius: 8px; border: 2px dashed var(--axis);
+    background: var(--ph-bg); color: var(--ink-2); font-size: 12px; padding: 10px; word-break: break-all; }
+  .ph strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; word-break: normal; }
+
+  .snip { margin: 0 0 12px; }
+  .snip .cap { font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
+  pre { margin: 0; background: var(--code-bg); border: 1px solid var(--ring); border-radius: 8px; padding: 10px 12px;
+    font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre; max-height: 320px; }
+  .card .media pre { background: var(--surface); }
+
+  details.tech { border-top: 1px solid var(--hair); padding-top: 10px; margin-top: 4px; }
+  details.tech > summary { cursor: pointer; font-size: 14px; color: var(--ink-2); }
+  details.tech p { margin: 8px 0; font-size: 15px; }
+
+  footer.bottom { padding: 32px 0 48px; color: var(--ink-2); font-size: 13px; }
+
+  /* review mode */
+  .review-bar { display: none; background: var(--warn-bg); color: var(--warn-ink); font-size: 14px; }
+  body.review .review-bar { display: block; }
+  .review-bar .wrap { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+  .review-bar button, .review-bar a.btn { font: inherit; font-size: 13px; border: 1px solid currentColor; background: transparent; color: inherit;
+    border-radius: 999px; padding: 3px 12px; cursor: pointer; text-decoration: none; }
+  .review-bar .missing-panel { display: none; margin-top: 4px; }
+  .review-bar .missing-panel.open { display: block; }
+  .missing-panel ul { margin: 6px 0 12px; padding-left: 18px; columns: 2; font-size: 13px; }
+  .missing-panel code { font-size: 12px; }
+  .notice { margin: 24px 0; padding: 14px 16px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-ink); }
+
+  @media (max-width: 860px) {
+    .card { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .missing-panel ul { columns: 1; }
+  }
+  @media (max-width: 620px) {
+    .chart-inner { min-width: 560px; } /* keep axis labels readable; the block scrolls sideways */
+  }
+  @media (max-width: 520px) {
+    .ba { grid-template-columns: 1fr; }
+    .tile .v { font-size: 28px; }
+  }
+
+  @media print {
+    :root { color-scheme: light; --page: #fff; --surface: #fff; --ink: #000; --ink-2: #444; --hair: #ddd; --code-bg: #f6f6f6; }
+    body { font-size: 11pt; }
+    nav.areas, .review-bar, .tip, .vp-switch, details.table-view, footer .review-link { display: none !important; }
+    .vp-pane[data-vp="mobile"] { display: none !important; }
+    .vp-pane[data-vp="desktop"] { display: block !important; }
+    header.top { padding-top: 0; }
+    section.area { padding-top: 18px; break-before: auto; }
+    .area-head { break-after: avoid; }
+    .card { break-inside: avoid; grid-template-columns: 1fr 1fr; border-color: #ccc; }
+    .card.no-media { grid-template-columns: 1fr; }
+    .shot img { max-height: 70mm; object-fit: cover; object-position: top; }
+    pre { max-height: none; white-space: pre-wrap; }
+    a { text-decoration: none; }
+    .chart-block, .tile, .card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="review-bar" role="region" aria-label="Review mode">
+  <div class="wrap">
+    <span><strong>Review mode</strong> · <span id="missing-count">checking captures…</span></span>
+    <span>
+      <button type="button" id="toggle-missing" aria-expanded="false">Show list</button>
+      <a class="btn" href="./">Exit review</a>
+    </span>
+  </div>
+  <div class="wrap missing-panel" id="missing-panel"></div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Tia website · 2026 in review</p>
+    <h1>A year of website work</h1>
+    <p class="lede">What I shipped on asktia.com in 2026 across the Gatsby front end (www-public) and Sanity Studio (www-api): making the site easier to find, better at converting, better measured, and easier for marketing to edit.</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</header>
+
+<nav class="areas" aria-label="Areas"><div class="wrap" id="area-nav"></div></nav>
+
+<main>
+  <div class="wrap">
+    <div id="notice"></div>
+    <section class="chart-block" aria-labelledby="chart-title">
+      <h2 id="chart-title">Merged work per month, by area</h2>
+      <p class="sub">Each bar counts merged changes; a www-public + www-api PR pair for the same feature counts once.</p>
+      <ul class="legend" id="legend"></ul>
+      <div class="scroll-x"><div id="chart" class="chart-inner"></div></div>
+      <details class="table-view">
+        <summary>View as table</summary>
+        <div class="scroll-x" id="chart-table"></div>
+      </details>
+    </section>
+  </div>
+  <div id="areas"></div>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    Data from the git history of www-public and www-api (merged PRs only). Screenshots and snippets from the live site, read-only.
+    <span class="review-link"> · <a href="?review">Review mode</a></span>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const REVIEW = new URLSearchParams(location.search).has("review");
+  if (REVIEW) document.body.classList.add("review");
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const color = (areaId) => `var(--a-${areaId})`;
+  const missing = new Map(); // file -> initiative title
+
+  if (location.protocol === "file:") {
+    $("#notice").innerHTML = `<div class="notice"><strong>Open this page through a local server.</strong>
+      Browsers block reading the data files from <code>file://</code>. In this folder run
+      <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000</code>
+      (add <code>?review</code> to see missing captures).</div>`;
+  }
+
+  Promise.all(["data/prs.json", "data/initiatives.json", "data/shots.json"].map((u) => fetch(u).then((r) => r.json())))
+    .then(([P, I, S]) => render(P, I, S))
+    .catch((e) => { if (location.protocol !== "file:") $("#notice").innerHTML = `<div class="notice">Could not load data: ${esc(e.message)}</div>`; });
+
+  function render(P, I, S) {
+    const prById = Object.fromEntries(P.prs.map((p) => [p.id, p]));
+    const areas = I.areas;
+    const areaOf = {};
+    const inits = I.initiatives.map((it) => {
+      const prs = it.prIds.map((id) => prById[id]);
+      prs.forEach((p) => (areaOf[p.id] = it.area));
+      const sum = (f) => prs.reduce((a, p) => a + f(p), 0);
+      return {
+        ...it, prs,
+        date: prs.map((p) => p.date).sort().at(-1),
+        start: prs.map((p) => p.start).sort()[0],
+        nPRs: sum((p) => p.prCount.public + p.prCount.api),
+        nCommits: sum((p) => p.commitCount),
+        shots: S.shots.filter((s) => s.initiative === it.id && s.kind !== "none"),
+      };
+    });
+
+    // ---- tiles
+    const nPub = P.prs.reduce((a, p) => a + p.prCount.public, 0);
+    const nApi = P.prs.reduce((a, p) => a + p.prCount.api, 0);
+    const nCommits = inits.reduce((a, i) => a + i.nCommits, 0);
+    $("#tiles").innerHTML = [
+      [inits.length, "initiatives shipped"],
+      [nPub + nApi, `merged PRs (${nPub} www-public · ${nApi} www-api)`],
+      [nCommits.toLocaleString("en-US"), "commits"],
+      [areas.length, "impact areas"],
+    ].map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`).join("");
+
+    // ---- area nav + legend
+    const countBy = (id) => inits.filter((i) => i.area === id).length;
+    $("#area-nav").innerHTML = areas.map((a) => `<a href="#area-${a.id}"><span class="dot" style="background:${color(a.id)}"></span>${esc(a.name)} <span class="n">${countBy(a.id)}</span></a>`).join("");
+    $("#legend").innerHTML = areas.map((a) => `<li><span class="dot" style="background:${color(a.id)}"></span>${esc(a.name)}</li>`).join("");
+
+    // ---- chart data: merged changes per month per area
+    const grid = MONTHS.map(() => Object.fromEntries(areas.map((a) => [a.id, 0])));
+    P.prs.forEach((p) => { grid[+p.date.slice(5, 7) - 1][areaOf[p.id]]++; });
+    drawChart(grid, areas);
+    $("#chart-table").innerHTML = `<table><thead><tr><th>Month</th>${areas.map((a) => `<th class="num">${esc(a.name)}</th>`).join("")}<th class="num">Total</th></tr></thead><tbody>${
+      grid.map((row, m) => `<tr><td>${MONTHS[m]} 2026</td>${areas.map((a) => `<td class="num">${row[a.id] || ""}</td>`).join("")}<td class="num">${Object.values(row).reduce((x, y) => x + y, 0)}</td></tr>`).join("")
+    }</tbody></table>`;
+
+    // ---- sections
+    $("#areas").innerHTML = areas.map((a) => {
+      const list = inits.filter((i) => i.area === a.id).sort((x, y) => x.date.localeCompare(y.date));
+      return `<section class="area" id="area-${a.id}" aria-labelledby="h-${a.id}"><div class="wrap">
+        <div class="area-head"><h2 id="h-${a.id}"><span class="dot" style="background:${color(a.id)}"></span>${esc(a.name)}</h2><span class="count">${list.length} initiatives</span></div>
+        <p class="blurb">${esc(a.blurb)}</p>
+        <div class="cards">${list.map((i) => card(i, a)).join("")}</div>
+      </div></section>`;
+    }).join("");
+
+    // ---- async: images and snippets
+    inits.forEach(loadMedia);
+    wireSwitches();
+    window.addEventListener("beforeprint", () => document.querySelectorAll("details.tech").forEach((d) => { d.dataset.wasOpen = d.open; d.open = true; }));
+    window.addEventListener("afterprint", () => document.querySelectorAll("details.tech").forEach((d) => { d.open = d.dataset.wasOpen === "true"; }));
+    if (location.hash) setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 50);
+  }
+
+  function card(i, a) {
+    const range = i.start && i.start !== i.date ? `${fmtDate(i.start)} – ${fmtDate(i.date)}` : fmtDate(i.date);
+    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    return `<article class="card" id="init-${i.id}" data-init="${i.id}">
+      <div class="media" data-media></div>
+      <div class="body">
+        <div class="meta"><span class="tag"><span class="dot" style="background:${color(a.id)}"></span>${esc(a.name)}</span><span>${range}</span><span>${plural(i.nPRs, "PR")} · ${plural(i.nCommits, "commit")}</span></div>
+        <h3>${esc(i.title)}</h3>
+        <p class="impact">${esc(i.business)}</p>
+        <div data-snips></div>
+        <details class="tech"><summary>Technical details</summary>
+          <p>${esc(i.technical)}</p>
+        </details>
+      </div>
+    </article>`;
+  }
+
+  // Expected images for an initiative, grouped by viewport.
+  function expectedImages(i) {
+    const out = { desktop: [], mobile: [] };
+    i.shots.forEach((s) => {
+      if (s.kind !== "screenshot" && s.kind !== "beforeAfter") return;
+      (s.viewports || ["desktop"]).forEach((vp) => {
+        const labels = s.kind === "beforeAfter" ? ["before", "after"] : [null];
+        labels.forEach((l) => out[vp].push({ file: `${i.id}-${l ? l + "-" : ""}${vp}.png`, label: l, vp, crop: !!s.displayCrop, wayback: s.wayback }));
+      });
+    });
+    return out;
+  }
+
+  function probe(src) {
+    return new Promise((res) => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; });
+  }
+
+  async function loadMedia(i) {
+    const el = document.querySelector(`#init-${i.id}`);
+    const media = el.querySelector("[data-media]");
+    const exp = expectedImages(i);
+    const all = [...exp.desktop, ...exp.mobile];
+    const found = await Promise.all(all.map((x) => probe(`assets/${x.file}`)));
+    all.forEach((x, k) => { x.ok = found[k]; if (!x.ok) missing.set(x.file, i.title); });
+
+    const pane = (vp) => {
+      const items = exp[vp].filter((x) => x.ok || REVIEW);
+      if (!items.length) return "";
+      const before = items.find((x) => x.label === "before"), after = items.find((x) => x.label === "after");
+      const fig = (x, cap) => x.ok
+        ? `<figure class="shot ${vp}${x.crop ? " crop-top" : ""}"><div class="frame"><img src="assets/${x.file}" alt="${esc(i.title)}: ${esc(cap || vp)}" loading="lazy"></div>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`
+        : `<div class="ph"><div><strong>Missing capture</strong>${esc(x.file)}</div></div>`;
+      if (before || after) {
+        const parts = [];
+        if (before) parts.push(fig(before, `Before (${before.wayback ? before.wayback.slice(0, 4) + "-" + before.wayback.slice(4, 6) : "archive"})`));
+        if (after) parts.push(fig(after, before ? "After" : "Now"));
+        return `<div class="ba${parts.length === 1 ? " single" : ""}">${parts.join("")}</div>`;
+      }
+      return items.map((x) => fig(x)).join("");
+    };
+    const d = pane("desktop"), m = pane("mobile");
+    if (!d && !m) { media.remove(); el.classList.add("no-media"); }
+    else if (d && m) {
+      media.innerHTML = `<div class="vp-switch" role="group" aria-label="Viewport"><button type="button" aria-pressed="true" data-vp="desktop">Desktop</button><button type="button" aria-pressed="false" data-vp="mobile">Mobile</button></div>
+        <div class="vp-pane" data-vp="desktop">${d}</div><div class="vp-pane" data-vp="mobile" hidden>${m}</div>`;
+    } else {
+      media.innerHTML = `<div class="vp-pane" data-vp="${d ? "desktop" : "mobile"}">${d || m}</div>`;
+    }
+
+    // snippets
+    const snips = el.querySelector("[data-snips]");
+    let n = 0;
+    for (const s of i.shots) {
+      n++;
+      if (s.kind !== "snippet") continue;
+      const file = `assets/snippets/${i.id}-${n}.json`;
+      try {
+        const r = await fetch(file);
+        if (!r.ok) throw new Error();
+        const data = await r.json();
+        const { cap, text } = formatSnippet(s, data);
+        const html = `<div class="snip"><div class="cap">${esc(cap)}</div><pre>${esc(text)}</pre></div>`;
+        // A card with no screenshots uses its first snippet as the visual.
+        if (el.classList.contains("no-media")) { el.classList.remove("no-media"); el.insertAdjacentHTML("afterbegin", `<div class="media">${html}</div>`); }
+        else snips.insertAdjacentHTML("beforeend", html);
+      } catch { missing.set(file.replace("assets/", ""), i.title); if (REVIEW) snips.insertAdjacentHTML("beforeend", `<div class="ph"><div><strong>Missing snippet</strong>${esc(file)}</div></div>`); }
+    }
+    updateMissing();
+  }
+
+  function trimStrings(v, max = 140) {
+    if (typeof v === "string") return v.length > max ? v.slice(0, max) + "…" : v;
+    if (Array.isArray(v)) return v.map((x) => trimStrings(x, max));
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, trimStrings(x, max)]));
+    return v;
+  }
+
+  function formatSnippet(s, data) {
+    const host = s.url.replace(/^https?:\/\/(www\.)?/, "");
+    switch (s.snippet) {
+      case "jsonld": {
+        let items = Array.isArray(data) ? data : [data];
+        items = items.map((x) => {
+          const y = { ...x };
+          delete y["@context"];
+          if (Array.isArray(y.mainEntity)) y.mainEntity = [y.mainEntity[0], `… ${x.mainEntity.length - 1} more questions`];
+          if (y.articleBody) y.articleBody = "…";
+          return y;
+        });
+        return { cap: `Structured data (JSON-LD) on ${host}`, text: JSON.stringify(trimStrings(items.length === 1 ? items[0] : items), null, 2) };
+      }
+      case "heading-outline": {
+        const h1 = data.filter((x) => x.startsWith("H1")).length;
+        return { cap: `Heading outline of ${host}: ${h1} × H1`, text: data.slice(0, 8).join("\n") + (data.length > 8 ? `\n… ${data.length - 8} more H2` : "") };
+      }
+      case "raw-html":
+        if ("wordsInMain" in data) return { cap: `Fetched without JavaScript (what a crawler gets first): ${host}`, text: `${data.wordsInMain.toLocaleString("en-US")} words of article content in the initial HTML\n\n"${data.excerpt}…"` };
+        return { cap: `Initial HTML of ${host}, before any JavaScript runs`, text: data.loaderInInitialHtml || "(not found)" };
+      case "sitemap":
+        return { cap: "Sitemap index", text: Object.entries(data.sitemaps).map(([u, c]) => `${u.replace("https://", "")}  →  ${c} URLs`).join("\n") };
+      case "meta":
+        return { cap: `Social sharing tags on ${host}`, text: Object.entries(data).map(([k, v]) => `${k}: ${trimStrings(v, 90)}`).join("\n") };
+      case "dom-attrs":
+        return { cap: `Hero image attributes on ${host}`, text: `<img ${Object.entries(data).filter(([, v]) => v != null).map(([k, v]) => `${k}="${v}"`).join(" ")} …>` };
+      default:
+        return { cap: host, text: JSON.stringify(data, null, 2) };
+    }
+  }
+
+  let missingTimer;
+  function updateMissing() {
+    clearTimeout(missingTimer);
+    missingTimer = setTimeout(() => {
+      if (!REVIEW) return;
+      const n = missing.size;
+      $("#missing-count").textContent = n ? `${n} capture${n === 1 ? "" : "s"} missing (dashed boxes on the page)` : "all captures present";
+      const byInit = {};
+      missing.forEach((t, f) => (byInit[t] = byInit[t] || []).push(f));
+      $("#missing-panel").innerHTML = n ? `<ul>${Object.entries(byInit).map(([t, fs]) => `<li><strong>${esc(t)}</strong><br>${fs.map((f) => `<code>${esc(f)}</code>`).join("<br>")}</li>`).join("")}</ul>` : "";
+    }, 150);
+  }
+  $("#toggle-missing").addEventListener("click", (e) => {
+    const p = $("#missing-panel"); const open = !p.classList.contains("open");
+    p.classList.toggle("open", open); e.currentTarget.setAttribute("aria-expanded", open); e.currentTarget.textContent = open ? "Hide list" : "Show list";
+  });
+
+  function wireSwitches() {
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest(".vp-switch button");
+      if (!b) return;
+      const media = b.closest(".media");
+      media.querySelectorAll(".vp-switch button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      media.querySelectorAll(".vp-pane").forEach((p) => (p.hidden = p.dataset.vp !== b.dataset.vp));
+    });
+  }
+
+  function drawChart(grid, areas) {
+    const W = 720, H = 240, L = 28, R = 8, T = 8, B = 26;
+    const totals = grid.map((r) => Object.values(r).reduce((a, b) => a + b, 0));
+    const max = Math.max(...totals), yMax = Math.ceil(max / 2) * 2 || 2;
+    const step = (W - L - R) / 12, bw = Math.min(34, step * 0.56);
+    const y = (v) => T + (H - T - B) * (1 - v / yMax);
+    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="chart-title">`;
+    for (let v = 0; v <= yMax; v += 2) s += `<line class="${v ? "grid" : "base"}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    grid.forEach((row, m) => {
+      const x = L + step * m + (step - bw) / 2;
+      let acc = 0;
+      const segs = areas.filter((a) => row[a.id]);
+      s += `<g class="col" data-m="${m}">`;
+      segs.forEach((a, k) => {
+        const y0 = y(acc), y1 = y(acc + row[a.id]); acc += row[a.id];
+        const top = k === segs.length - 1, r = top ? Math.min(4, (y0 - y1) / 2) : 0, h = y0 - y1;
+        const d = top
+          ? `M${x},${y0} V${y1 + r} Q${x},${y1} ${x + r},${y1} H${x + bw - r} Q${x + bw},${y1} ${x + bw},${y1 + r} V${y0} Z`
+          : `M${x},${y0} V${y1} H${x + bw} V${y0} Z`;
+        s += `<path class="seg" d="${d}" fill="${color(a.id)}"><title>${MONTHS[m]} 2026 · ${a.name}: ${row[a.id]}</title></path>`;
+        if (h < 0) return;
+      });
+      s += `<rect class="hit" x="${L + step * m}" y="${T}" width="${step}" height="${H - T - B}" tabindex="0" aria-label="${MONTHS[m]} 2026: ${totals[m]} merged"/></g>`;
+      s += `<text x="${L + step * m + step / 2}" y="${H - 8}" text-anchor="middle">${MONTHS[m]}</text>`;
+      if (totals[m]) s += `<text x="${L + step * m + step / 2}" y="${y(totals[m]) - 6}" text-anchor="middle" style="fill:var(--ink)">${totals[m]}</text>`;
+    });
+    s += `</svg>`;
+    $("#chart").innerHTML = s;
+
+    // hover / focus tooltip: one per month column
+    const tip = $("#tip");
+    const show = (m, ev) => {
+      const row = grid[m];
+      tip.innerHTML = `<b>${MONTHS[m]} 2026 · ${totals[m]} merged</b>` + areas.filter((a) => row[a.id]).reverse()
+        .map((a) => `<div class="row"><span><span class="dot" style="background:${color(a.id)}"></span>${esc(a.name)}</span><span>${row[a.id]}</span></div>`).join("");
+      tip.style.display = totals[m] ? "block" : "none";
+      const r = ev.target.getBoundingClientRect();
+      const px = ev.clientX ?? r.left + r.width / 2, py = ev.clientY ?? r.top + 20;
+      const tw = tip.offsetWidth;
+      tip.style.left = Math.min(window.innerWidth - tw - 8, Math.max(8, px + 14)) + "px";
+      tip.style.top = Math.max(8, py - tip.offsetHeight - 12) + "px";
+    };
+    document.querySelectorAll("svg.chart .hit").forEach((h) => {
+      const m = +h.parentNode.dataset.m;
+      h.addEventListener("mousemove", (e) => show(m, e));
+      h.addEventListener("focus", (e) => show(m, { target: e.target }));
+      h.addEventListener("mouseleave", () => (tip.style.display = "none"));
+      h.addEventListener("blur", () => (tip.style.display = "none"));
+    });
+  }
+})();
+</script>
+</body>
+</html>
