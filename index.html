@@ -18,7 +18,6 @@
     --ring: rgba(11, 11, 11, 0.10);
     --accent: #191919;
     --code-bg: #f4f4f4;
-    --ph-bg: repeating-linear-gradient(135deg, #fafafa 0 10px, #f1f1f1 10px 20px);
     --warn-bg: #fff6df;
     --warn-ink: #6b4b00;
     /* area colors: categorical slots 1-6, validated (light) */
@@ -41,7 +40,6 @@
       --ring: rgba(255, 255, 255, 0.10);
       --accent: #efefef;
       --code-bg: #111111;
-      --ph-bg: repeating-linear-gradient(135deg, #1d1d1d 0 10px, #222 10px 20px);
       --warn-bg: #2b2310;
       --warn-ink: #f3d27a;
       /* same hues, dark steps (validated) */
@@ -145,9 +143,6 @@
   .vp-switch button { font: inherit; font-size: 12px; padding: 3px 10px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
   .vp-switch button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
   .vp-pane[hidden] { display: none; }
-  .ph { display: grid; place-items: center; text-align: center; min-height: 140px; border-radius: 8px; border: 2px dashed var(--axis);
-    background: var(--ph-bg); color: var(--ink-2); font-size: 12px; padding: 10px; word-break: break-all; }
-  .ph strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; word-break: normal; }
 
   .snip { margin: 0 0 12px; }
   .snip .cap { font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
@@ -161,22 +156,11 @@
 
   footer.bottom { padding: 32px 0 48px; color: var(--ink-2); font-size: 13px; }
 
-  /* review mode */
-  .review-bar { display: none; background: var(--warn-bg); color: var(--warn-ink); font-size: 14px; }
-  body.review .review-bar { display: block; }
-  .review-bar .wrap { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
-  .review-bar button, .review-bar a.btn { font: inherit; font-size: 13px; border: 1px solid currentColor; background: transparent; color: inherit;
-    border-radius: 999px; padding: 3px 12px; cursor: pointer; text-decoration: none; }
-  .review-bar .missing-panel { display: none; margin-top: 4px; }
-  .review-bar .missing-panel.open { display: block; }
-  .missing-panel ul { margin: 6px 0 12px; padding-left: 18px; columns: 2; font-size: 13px; }
-  .missing-panel code { font-size: 12px; }
   .notice { margin: 24px 0; padding: 14px 16px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-ink); }
 
   @media (max-width: 860px) {
     .card { grid-template-columns: 1fr; }
     .tiles { grid-template-columns: repeat(2, 1fr); }
-    .missing-panel ul { columns: 1; }
   }
   @media (max-width: 620px) {
     .chart-inner { min-width: 560px; } /* keep axis labels readable; the block scrolls sideways */
@@ -189,7 +173,7 @@
   @media print {
     :root { color-scheme: light; --page: #fff; --surface: #fff; --ink: #000; --ink-2: #444; --hair: #ddd; --code-bg: #f6f6f6; }
     body { font-size: 11pt; }
-    nav.areas, .review-bar, .tip, .vp-switch, details.table-view, footer .review-link { display: none !important; }
+    nav.areas, .tip, .vp-switch, details.table-view { display: none !important; }
     .vp-pane[data-vp="mobile"] { display: none !important; }
     .vp-pane[data-vp="desktop"] { display: block !important; }
     header.top { padding-top: 0; }
@@ -205,16 +189,6 @@
 </style>
 </head>
 <body>
-<div class="review-bar" role="region" aria-label="Review mode">
-  <div class="wrap">
-    <span><strong>Review mode</strong> · <span id="missing-count">checking captures…</span></span>
-    <span>
-      <button type="button" id="toggle-missing" aria-expanded="false">Show list</button>
-      <a class="btn" href="./">Exit review</a>
-    </span>
-  </div>
-  <div class="wrap missing-panel" id="missing-panel"></div>
-</div>
 
 <header class="top">
   <div class="wrap">
@@ -247,7 +221,6 @@
 <footer class="bottom">
   <div class="wrap">
     Data from the git history of www-public and www-api (merged PRs only). Screenshots and snippets from the live site, read-only.
-    <span class="review-link"> · <a href="?review">Review mode</a></span>
   </div>
 </footer>
 
@@ -255,20 +228,16 @@
 
 <script>
 (() => {
-  const REVIEW = new URLSearchParams(location.search).has("review");
-  if (REVIEW) document.body.classList.add("review");
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   const color = (areaId) => `var(--a-${areaId})`;
-  const missing = new Map(); // file -> initiative title
 
   if (location.protocol === "file:") {
     $("#notice").innerHTML = `<div class="notice"><strong>Open this page through a local server.</strong>
       Browsers block reading the data files from <code>file://</code>. In this folder run
-      <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000</code>
-      (add <code>?review</code> to see missing captures).</div>`;
+      <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000</code>.</div>`;
   }
 
   Promise.all(["data/prs.json", "data/initiatives.json", "data/shots.json"].map((u) => fetch(u).then((r) => r.json())))
@@ -375,15 +344,14 @@
     const exp = expectedImages(i);
     const all = [...exp.desktop, ...exp.mobile];
     const found = await Promise.all(all.map((x) => probe(`assets/${x.file}`)));
-    all.forEach((x, k) => { x.ok = found[k]; if (!x.ok) missing.set(x.file, i.title); });
+    all.forEach((x, k) => { x.ok = found[k]; });
 
+    // Only images that exist are shown; a card without any falls back to text (or its snippet).
     const pane = (vp) => {
-      const items = exp[vp].filter((x) => x.ok || REVIEW);
+      const items = exp[vp].filter((x) => x.ok);
       if (!items.length) return "";
       const before = items.find((x) => x.label === "before"), after = items.find((x) => x.label === "after");
-      const fig = (x, cap) => x.ok
-        ? `<figure class="shot ${vp}${x.crop ? " crop-top" : ""}"><div class="frame"><img src="assets/${x.file}" alt="${esc(i.title)}: ${esc(cap || vp)}" loading="lazy"></div>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`
-        : `<div class="ph"><div><strong>Missing capture</strong>${esc(x.file)}</div></div>`;
+      const fig = (x, cap) => `<figure class="shot ${vp}${x.crop ? " crop-top" : ""}"><div class="frame"><img src="assets/${x.file}" alt="${esc(i.title)}: ${esc(cap || vp)}" loading="lazy"></div>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
       if (before || after) {
         const parts = [];
         if (before) parts.push(fig(before, `Before (${before.wayback ? before.wayback.slice(0, 4) + "-" + before.wayback.slice(4, 6) : "archive"})`));
@@ -417,9 +385,8 @@
         // A card with no screenshots uses its first snippet as the visual.
         if (el.classList.contains("no-media")) { el.classList.remove("no-media"); el.insertAdjacentHTML("afterbegin", `<div class="media">${html}</div>`); }
         else snips.insertAdjacentHTML("beforeend", html);
-      } catch { missing.set(file.replace("assets/", ""), i.title); if (REVIEW) snips.insertAdjacentHTML("beforeend", `<div class="ph"><div><strong>Missing snippet</strong>${esc(file)}</div></div>`); }
+      } catch { /* snippet not available: the card just omits it */ }
     }
-    updateMissing();
   }
 
   function trimStrings(v, max = 140) {
@@ -460,23 +427,6 @@
         return { cap: host, text: JSON.stringify(data, null, 2) };
     }
   }
-
-  let missingTimer;
-  function updateMissing() {
-    clearTimeout(missingTimer);
-    missingTimer = setTimeout(() => {
-      if (!REVIEW) return;
-      const n = missing.size;
-      $("#missing-count").textContent = n ? `${n} capture${n === 1 ? "" : "s"} missing (dashed boxes on the page)` : "all captures present";
-      const byInit = {};
-      missing.forEach((t, f) => (byInit[t] = byInit[t] || []).push(f));
-      $("#missing-panel").innerHTML = n ? `<ul>${Object.entries(byInit).map(([t, fs]) => `<li><strong>${esc(t)}</strong><br>${fs.map((f) => `<code>${esc(f)}</code>`).join("<br>")}</li>`).join("")}</ul>` : "";
-    }, 150);
-  }
-  $("#toggle-missing").addEventListener("click", (e) => {
-    const p = $("#missing-panel"); const open = !p.classList.contains("open");
-    p.classList.toggle("open", open); e.currentTarget.setAttribute("aria-expanded", open); e.currentTarget.textContent = open ? "Hide list" : "Show list";
-  });
 
   function wireSwitches() {
     document.addEventListener("click", (e) => {
